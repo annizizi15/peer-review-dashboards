@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Peer Reviews</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        h1 { font-size: 28px; margin-bottom: 10px; color: #2c3e50; }
+        .subtitle { color: #7f8c8d; margin-bottom: 30px; font-size: 14px; }
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .stats-card h2 { font-size: 18px; margin-bottom: 15px; opacity: 0.9; }
+        .stats-card .big-number { font-size: 48px; font-weight: bold; margin-bottom: 10px; }
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        .progress-fill {
+            background: white;
+            height: 100%;
+        }
+        .assignment-card {
+            background: #f8f9fa;
+            border-left: 4px solid #dee2e6;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .assignment-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .assignment-card.completed { border-left-color: #28a745; background: #d4edda; }
+        .assignment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge.completed { background: #28a745; color: white; }
+        .badge.pending { background: #ffc107; color: #000; }
+        .info-row {
+            margin: 8px 0;
+            font-size: 14px;
+            color: #495057;
+        }
+        .info-label {
+            font-weight: 600;
+            display: inline-block;
+            min-width: 120px;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .button:hover { background: #5568d3; }
+        .button.elation { background: #00a896; }
+        .button.elation:hover { background: #008577; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Your Peer Reviews</h1>
+        <p class="subtitle">Updated: January 29, 2026 at 06:00 PM</p>
+
+        <div class="stats-card">
+            <h2>Your Progress</h2>
+            <div class="big-number">0 / 7</div>
+            <div style="font-size: 16px; opacity: 0.9;">Reviews Completed</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div id="assignments"></div>
+    </div>
+
+    <script>
+        const assignments = [{"Reviewer":"Sarah Powers","Reviewer_Anon":"Provider_812a3626","Reviewee":"Sarah Straley","Reviewee_Anon":"Provider_b5f34646","Reviewer_Email":"spowers@workithealth.com","Patient_ID":639016132542465,"Document_Date":"2025-11-04","Note_Type":"Follow-Up - Virtual","Staff_Type":"Medical","Completed":false,"Completion_Timestamp":null,"Elation_Link":"https:\/\/app.elationemr.com\/patient\/639016132542465","Form_Link":"https:\/\/docs.google.com\/forms\/d\/e\/1FAIpQLScrZxLJeypXiRi9-1V5CqBxtrVGroksPQoeQEiS7r7ortldqg\/viewform?usp=pp_url&entry.455911842=639016132542465&entry.1444411307=1:1+Follow-up&entry.1027461411=OUD&entry.96584579=Yes&entry.1953520118=Sarah+Straley"},{"Reviewer":"Sarah Powers","Reviewer_Anon":"Provider_812a3626","Reviewee":"STACI CRIST","Reviewee_Anon":"Provider_edfe18de","Reviewer_Email":"spowers@workithealth.com","Patient_ID":637335858053121,"Document_Date":"2025-10-20","Note_Type":"Follow-Up - Virtual SMA","Staff_Type":"Medical","Completed":false,"Completion_Timestamp":null,"Elation_Link":"https:\/\/app.elationemr.com\/patient\/637335858053121","Form_Link":"https:\/\/docs.google.com\/forms\/d\/e\/1FAIpQLScrZxLJeypXiRi9-1V5CqBxtrVGroksPQoeQEiS7r7ortldqg\/viewform?usp=pp_url&entry.455911842=637335858053121&entry.1444411307=SMA&entry.1027461411=OUD&entry.96584579=No&entry.1953520118=STACI+CRIST"},{"Reviewer":"Sarah Powers","Reviewer_Anon":"Provider_812a3626","Reviewee":"Olivia Seibenick","Reviewee_Anon":"Provider_7303c18e","Reviewer_Email":"spowers@workithealth.com","Patient_ID":1140934743162881,"Document_Date":"2025-12-08","Note_Type":"New Evaluation - Virtual","Staff_Type":"Medical","Completed":false,"Completion_Timestamp":null,"Elation_Link":"https:\/\/app.elationemr.com\/patient\/1140934743162881","Form_Link":"https:\/\/docs.google.com\/forms\/d\/e\/1FAIpQLScrZxLJeypXiRi9-1V5CqBxtrVGroksPQoeQEiS7r7ortldqg\/viewform?usp=pp_url&entry.455911842=1140934743162881&entry.1444411307=New+Evaluation&entry.1027461411=OUD&entry.96584579=Yes&entry.1953520118=Olivia+Seibenick"},{"Reviewer":"Sarah Powers","Reviewer_Anon":"Provider_812a3626","Reviewee":"Jason Quiros","Reviewee_Anon":"Provider_60e64b0c","Reviewer_Email":"spowers@workithealth.com","Patient_ID":1097411097722881,"Document_Date":"2025-10-17","Note_Type":"Follow-Up - Virtual","Staff_Type":"Medical","Completed":false,"Completion_Timestamp":null,"Elation_Link":"https:\/\/app.elationemr.com\/patient\/1097411097722881","Form_Link":"https:\/\/docs.google.com\/forms\/d\/e\/1FAIpQLScrZxLJeypXiRi9-1V5CqBxtrVGroksPQoeQEiS7r7ortldqg\/viewform?usp=pp_url&entry.455911842=1097411097722881&entry.1444411307=1:1+Follow-up&entry.1027461411=OUD&entry.96584579=Yes&entry.1953520118=Jason+Quiros"},{"Reviewer":"Sarah Powers","Reviewer_Anon":"Provider_812a3626","Reviewee":"Shawn McGarvey","Reviewee_Anon":"Provider_83725467","Reviewer_Email":"spowers@workithealth.com","Patient_ID":1094192932716545,"Document_Date":"2025-10-27","Note_Type":"New Evaluation - Virtual","Staff_Type":"Medical","Completed":false,"Completion_Timestamp":null,"Elation_Link":"https:\/\/app.elationemr.com\/patient\/1094192932716545","Form_Link":"https:\/\/docs.google.com\/forms\/d\/e\/1FAIpQLScrZxLJeypXiRi9-1V5CqBxtrVGroksPQoeQEiS7r7ortldqg\/viewform?usp=pp_url&entry.455911842=1094192932716545&entry.1444411307=New+Evaluation&entry.1027461411=OUD&entry.96584579=Yes&entry.1953520118=Shawn+McGarvey"},{"Reviewer":"Sarah Powers","Reviewer_Anon":"Provider_812a3626","Reviewee":"Shanna Williams","Reviewee_Anon":"Provider_8b9924db","Reviewer_Email":"spowers@workithealth.com","Patient_ID":1090212277321729,"Document_Date":"2025-10-17","Note_Type":"Follow-Up - Virtual SMA","Staff_Type":"Medical","Completed":false,"Completion_Timestamp":null,"Elation_Link":"https:\/\/app.elationemr.com\/patient\/1090212277321729","Form_Link":"https:\/\/docs.google.com\/forms\/d\/e\/1FAIpQLScrZxLJeypXiRi9-1V5CqBxtrVGroksPQoeQEiS7r7ortldqg\/viewform?usp=pp_url&entry.455911842=1090212277321729&entry.1444411307=SMA&entry.1027461411=OUD&entry.96584579=Yes&entry.1953520118=Shanna+Williams"},{"Reviewer":"Sarah Powers","Reviewer_Anon":"Provider_812a3626","Reviewee":"Rebecca Price","Reviewee_Anon":"Provider_bad0d551","Reviewer_Email":"spowers@workithealth.com","Patient_ID":1131886450966529,"Document_Date":"2025-11-24","Note_Type":"New Evaluation - Virtual","Staff_Type":"Medical","Completed":false,"Completion_Timestamp":null,"Elation_Link":"https:\/\/app.elationemr.com\/patient\/1131886450966529","Form_Link":"https:\/\/docs.google.com\/forms\/d\/e\/1FAIpQLScrZxLJeypXiRi9-1V5CqBxtrVGroksPQoeQEiS7r7ortldqg\/viewform?usp=pp_url&entry.455911842=1131886450966529&entry.1444411307=New+Evaluation&entry.1027461411=OUD&entry.96584579=Yes&entry.1953520118=Rebecca+Price"}];
+
+        function renderAssignments() {
+            const container = document.getElementById('assignments');
+            container.innerHTML = assignments.map((a, idx) => `
+                <div class="assignment-card ${a.Completed ? 'completed' : ''}">
+                    <div class="assignment-header">
+                        <h3 style="margin: 0;">Review #${idx + 1}</h3>
+                        <span class="badge ${a.Completed ? 'completed' : 'pending'}">
+                            ${a.Completed ? '✓ Completed' : 'Pending'}
+                        </span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Reviewee:</span>
+                        <span>${a.Reviewee_Anon}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Document Date:</span>
+                        <span>${a.Document_Date}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Note Type:</span>
+                        <span>${a.Note_Type}</span>
+                    </div>
+                    ${a.Completed ? `
+                        <div class="info-row">
+                            <span class="info-label">Completed:</span>
+                            <span>${a.Completion_Timestamp}</span>
+                        </div>
+                    ` : `
+                        <a href="${a.Elation_Link}" target="_blank" class="button elation">Open Chart in Elation</a>
+                        <a href="${a.Form_Link}" target="_blank" class="button">Complete Review Form</a>
+                    `}
+                </div>
+            `).join('');
+        }
+
+        renderAssignments();
+    </script>
+</body>
+</html>
